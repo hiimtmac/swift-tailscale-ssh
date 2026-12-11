@@ -1,0 +1,21 @@
+{
+  "description": "Objects the core's TSan runner verifies for this package, beyond the checks shared by every adapter: [module, object file, instrumented]. \"package\" applies to this package's own suite; \"validation\" maps each of its validation or benchmark packages to its checks.",
+  "package": [
+    ["TailscaleSSH", "SSHServer.swift.o", true],
+    ["TailscaleSSH", "SSHConnection.swift.o", true],
+    ["TailscaleSSH", "AuthenticationBridge.swift.o", true],
+    ["TailscaleSSH", "SessionEventHandler.swift.o", true],
+    ["TailscaleSSH", "SSHSessionEvents.swift.o", true],
+    ["TailscaleSSH", "SSHSession.swift.o", true],
+    ["NIOSSH", "NIOSSHHandler.swift.o", true],
+    ["NIOSSH", "SSHChildChannel.swift.o", true],
+    ["NIOSSH", "ChildChannelStateMachine.swift.o", true],
+    ["TailscaleSSHTests", "SSHIntegrationTests.swift.o", true],
+    ["TailscaleSSHTests", "AuthenticationTests.swift.o", true],
+    ["TailscaleSSHTests", "SSHBackpressureTests.swift.o", true],
+    ["TailscaleSSHTests", "SSHFailureTests.swift.o", true],
+    ["TailscaleSSHTests", "SSHLifecycleTests.swift.o", true],
+    ["TailscaleSSHTests", "SSHOwnershipTests.swift.o", true],
+    ["TailscaleSSHTests", "EOFTests.swift.o", true]
+  ]
+}
