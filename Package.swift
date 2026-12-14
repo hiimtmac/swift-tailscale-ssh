@@ -51,6 +51,7 @@ let package = Package(
 		.package(url: "https://github.com/apple/swift-log.git", from: "1.14.0"),
 		.package(url: "https://github.com/apple/swift-nio.git", from: "2.106.0"),
 		.package(url: "https://github.com/hiimtmac/swift-nio-ssh.git", revision: "3b88313967cc8ee318a510547c863ae5feaa3025"),
+		.package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.37.6"),
 	],
 	targets: [
 		.target(
@@ -74,10 +75,12 @@ let package = Package(
 				.product(name: "NIOPosix", package: "swift-nio"),
 				.product(name: "PlatformFoundation", package: "swift-tailscale"),
 				.product(name: "Tailscale", package: "swift-tailscale"),
-				.product(name: "TailscaleHTTPS", package: "swift-tailscale"),
 				.product(name: "TailscaleNIO", package: "swift-tailscale"),
-				.product(name: "TailscaleProxy", package: "swift-tailscale"),
 				.product(name: "_TailscaleTestSupport", package: "swift-tailscale"),
+				.product(name: "Logging", package: "swift-log"),
+				.product(name: "NIOCore", package: "swift-nio"),
+				.product(name: "NIOSSH", package: "swift-nio-ssh"),
+				.product(name: "NIOSSL", package: "swift-nio-ssl"),
 			],
 			swiftSettings: languageSettings
 		),
