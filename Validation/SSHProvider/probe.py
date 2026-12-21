@@ -18,8 +18,8 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT.parent / 'swift-tailscale'
 
-REVISION = '787f7de9f6b952338cb4af7378fe12ad111c1804'
-FORK = '3b88313967cc8ee318a510547c863ae5feaa3025'
+REVISION = 'e5c5ca7f3a57d8a5361e8c773c9ef98d8db3ca7e'
+FORK = 'ab8ee3544426f1b741a7b7026f165028a62112b4'
 
 
 def main():

@@ -50,7 +50,7 @@ let package = Package(
 		.package(url: "https://github.com/apple/swift-crypto.git", from: "5.1.2"),
 		.package(url: "https://github.com/apple/swift-log.git", from: "1.14.0"),
 		.package(url: "https://github.com/apple/swift-nio.git", from: "2.106.0"),
-		.package(url: "https://github.com/hiimtmac/swift-nio-ssh.git", revision: "3b88313967cc8ee318a510547c863ae5feaa3025"),
+		.package(url: "https://github.com/hiimtmac/swift-nio-ssh.git", revision: "ab8ee3544426f1b741a7b7026f165028a62112b4"),
 		.package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.37.6"),
 	],
 	targets: [
