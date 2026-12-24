@@ -58,7 +58,7 @@ Only session channels are accepted (others fail with ``SSHError/unsupportedChann
 
 ## Reference behavior
 
-tailscale-rs (pinned at `850e4b73deeaff22d18c438ae6df59b71c592541`; the current selection is in `Benchmarks/RustReference/upstream.json`) serves SSH through its `serve_ssh` helper and `ChannelServer`. The helper spawns a task per accepted TCP stream; `ChannelServer` keeps a channel-ID map, unbounded event queues and owned task sets, and copies data into `Vec<u8>` events. Its SSH files have no unit tests; this target's behavioral tests are project-authored, and a separate Rust process built from the original `serve_ssh` and `ChannelServer` is the comparison peer.
+tailscale-rs (pinned at `b6775217e8b2180dea9cc1c5dc55b117505de6ca`; the current selection is in `Benchmarks/RustReference/upstream.json`) serves SSH through its `serve_ssh` helper and `ChannelServer`. The helper spawns a task per accepted TCP stream; `ChannelServer` keeps a channel-ID map, unbounded event queues and owned task sets, and copies data into `Vec<u8>` events. Its SSH files have no unit tests; this target's behavioral tests are project-authored, and a separate Rust process built from the original `serve_ssh` and `ChannelServer` is the comparison peer.
 
 Swift keeps the observable behavior with joined child task groups, event-loop isolated provider state, bounded queues and NIO byte buffers. One difference is deliberate:
 
