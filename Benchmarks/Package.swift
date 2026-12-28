@@ -41,8 +41,8 @@ let package = Package(
 		.package(url: "https://github.com/apple/swift-crypto.git", from: "5.1.2"),
 		.package(url: "https://github.com/apple/swift-log.git", from: "1.14.0"),
 		.package(url: "https://github.com/apple/swift-nio.git", from: "2.106.0"),
-		.package(url: "https://github.com/hiimtmac/swift-nio-ssh.git", revision: "b5ec5b2a4de9293e4076c0df8c6d026d15508ed3"),
 		.package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.37.6"),
+		.package(url: "https://github.com/hiimtmac/swift-nio-ssh.git", revision: "b5ec5b2a4de9293e4076c0df8c6d026d15508ed3"),
 	],
 	targets: [
 		.target(
