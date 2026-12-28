@@ -5,4 +5,14 @@
 
 Accept SSH sessions over tailnet TCP with application-supplied authentication. The adapter pins its reviewed NIOSSH provider. [Getting started](Sources/TailscaleSSH/TailscaleSSH.docc/SSHGettingStarted.md).
 
+## Pin a revision
+
+This package has no tagged releases. It pins a SwiftNIO SSH fork by revision for the fix proposed in [apple/swift-nio-ssh#267](https://github.com/apple/swift-nio-ssh/pull/267), and SwiftPM does not let a tagged package do that. Depend on the exact commit you tested:
+
+```swift
+.package(url: "https://github.com/hiimtmac/swift-tailscale-ssh.git", revision: "<commit>"),
+```
+
+The adapter selects the fork itself, so your package does not need to pin it.
+
 [Third-party notices](THIRD-PARTY-NOTICES.md)

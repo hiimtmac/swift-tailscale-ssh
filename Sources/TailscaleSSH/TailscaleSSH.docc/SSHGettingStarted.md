@@ -10,7 +10,7 @@ The adapter is for in-process applications such as admin consoles or interactive
 
 ## Add the dependency
 
-Select the `TailscaleSSH` product from `swift-tailscale-ssh`. Core consumers neither resolve nor link the SSH provider. The provider is a fork of SwiftNIO SSH based on upstream release 0.15.5 (`e5c5ca7f`), `hiimtmac/swift-nio-ssh` branch `fix-channel-eof` at `ab8ee3544426f1b741a7b7026f165028a62112b4`, that corrects the channel EOF state machine (see <doc:SSHSessionChannels#End-of-file-and-close>). This package pins it. Host keys and handler requests use `NIOSSH` types, so a target that implements a handler also depends on the `NIOSSH` product of that same fork and revision. If another dependency requires `apple/swift-nio-ssh`, mirror it to the fork, because a package graph cannot contain two `NIOSSH` modules.
+Select the `TailscaleSSH` product from `swift-tailscale-ssh`. Core consumers neither resolve nor link the SSH provider. The provider is a fork of SwiftNIO SSH based on upstream `main` after release 0.15.5 (`562fcd45`), `hiimtmac/swift-nio-ssh` branch `fix-channel-eof` at `b5ec5b2a4de9293e4076c0df8c6d026d15508ed3`, that corrects the channel EOF state machine (see <doc:SSHSessionChannels#End-of-file-and-close>). This package pins it. Host keys and handler requests use `NIOSSH` types, so a target that implements a handler also depends on the `NIOSSH` product of that same fork and revision. If another dependency requires `apple/swift-nio-ssh`, mirror it to the fork, because a package graph cannot contain two `NIOSSH` modules.
 
 ## Implement a connection handler
 

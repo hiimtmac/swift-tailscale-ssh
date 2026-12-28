@@ -18,7 +18,7 @@ make build test   # debug build and tests
 make lint
 ```
 
-Sibling `swift-tailscale` packages resolve from GitHub `main`. To build a change that spans packages, clone the others beside this one and `export TAILSCALE_LOCAL_DEPS=1`, which selects those checkouts.
+Sibling `swift-tailscale` packages resolve from their tagged GitHub releases. To build a change that spans packages, clone the others beside this one and `export TAILSCALE_LOCAL_DEPS=1`, which selects those checkouts.
 
 Select sanitizer and release runs (`make test-asan test-tsan test-release`) by the core [required checks](https://github.com/hiimtmac/swift-tailscale/blob/main/CONTRIBUTING.md#required-checks).
 

@@ -22,16 +22,6 @@ let languageSettings: [SwiftSetting] = [
 	.define("APPLE_26_SUBSTITUTES", .when(platforms: applePlatforms)),
 ]
 
-// Sibling swift-tailscale packages resolve from GitHub. The monorepo sets
-// TAILSCALE_LOCAL_DEPS to build their working copies instead.
-extension Package.Dependency {
-	static func sibling(_ name: String) -> Package.Dependency {
-		Context.environment["TAILSCALE_LOCAL_DEPS"] == nil
-			? .package(url: "https://github.com/hiimtmac/\(name).git", branch: "main")
-			: .package(path: "../\(name)")
-	}
-}
-
 let package = Package(
 	name: "swift-tailscale-ssh",
 	platforms: [
@@ -45,13 +35,13 @@ let package = Package(
 		.library(name: "TailscaleSSH", targets: ["TailscaleSSH"])
 	],
 	dependencies: [
-		.sibling("swift-tailscale"),
+		.package(url: "https://github.com/hiimtmac/swift-tailscale.git", .upToNextMinor(from: "0.1.0")),
 		.package(url: "https://github.com/apple/swift-docc-plugin.git", from: "1.4.3"),
 		.package(url: "https://github.com/apple/swift-collections.git", from: "1.7.5"),
 		.package(url: "https://github.com/apple/swift-crypto.git", from: "5.1.2"),
 		.package(url: "https://github.com/apple/swift-log.git", from: "1.14.0"),
 		.package(url: "https://github.com/apple/swift-nio.git", from: "2.106.0"),
-		.package(url: "https://github.com/hiimtmac/swift-nio-ssh.git", revision: "ab8ee3544426f1b741a7b7026f165028a62112b4"),
+		.package(url: "https://github.com/hiimtmac/swift-nio-ssh.git", revision: "b5ec5b2a4de9293e4076c0df8c6d026d15508ed3"),
 		.package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.37.6"),
 	],
 	targets: [
@@ -92,16 +82,6 @@ let package = Package(
 
 package.name += "-benchmarks"
 
-// Local dependency paths in the exact copied manifest are relative to its owner.
-// Rebase only filesystem dependencies for this nested development package.
-package.dependencies = package.dependencies.map { dependency in
-	switch dependency.kind {
-	case .fileSystem(let name, let path):
-		if let name { return .package(name: name, path: "../" + path) }
-		return .package(path: "../" + path)
-	default: return dependency
-	}
-}
 package.dependencies += [.package(url: "https://github.com/ordo-one/benchmark.git", exact: "1.44.0")]
 package.targets += [
 	.testTarget(
@@ -122,3 +102,16 @@ package.targets += [
 		swiftSettings: languageSettings
 	)
 ]
+
+// Local development only: build these packages from neighboring checkouts.
+if Context.environment["TAILSCALE_LOCAL_DEPS"] != nil {
+	let localPaths = [
+		"https://github.com/hiimtmac/swift-tailscale.git": "../../swift-tailscale",
+	]
+	package.dependencies = package.dependencies.map { dependency in
+		guard case .sourceControl(_, let url, _) = dependency.kind, let path = localPaths[url] else {
+			return dependency
+		}
+		return .package(path: path)
+	}
+}

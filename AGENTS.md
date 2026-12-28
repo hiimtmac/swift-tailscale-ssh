@@ -38,7 +38,7 @@ The core [coding policy](https://github.com/hiimtmac/swift-tailscale/blob/main/d
 - Swift Testing only (`@Test`, `#expect`), not XCTest. Timing-dependent tests use a manual clock.
 - Every Swift file except manifests, generated sources and DocC examples starts with the `// Copyright (c) Tailscale Inc & AUTHORS` / `// SPDX-License-Identifier: BSD-3-Clause` header. Ported code keeps its original notices, and upstream license texts go in `THIRD-PARTY-NOTICES.md`.
 - Dependencies are pinned in `Package.swift`: forks by exact revision, other packages by reviewed ranges. A library's lockfile never reaches its consumers, so the package tracks no `Package.resolved`.
-- Sibling `swift-tailscale` packages are `.sibling("…")` requirements on their GitHub `main`; `TAILSCALE_LOCAL_DEPS=1` builds the checkouts beside this one instead.
+- Other `swift-tailscale` packages are required by URL and version (`.upToNextMinor(from:)`). An adapter that needs a new API from one of them needs a release of it first. With `TAILSCALE_LOCAL_DEPS=1`, the block at the end of `Package.swift` builds the checkouts beside this one instead; give every new `swift-tailscale` dependency an entry there.
 
 ## Checks
 

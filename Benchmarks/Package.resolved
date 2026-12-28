@@ -150,7 +150,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/hiimtmac/swift-nio-ssh.git",
       "state" : {
-        "revision" : "ab8ee3544426f1b741a7b7026f165028a62112b4"
+        "revision" : "b5ec5b2a4de9293e4076c0df8c6d026d15508ed3"
       }
     },
     {

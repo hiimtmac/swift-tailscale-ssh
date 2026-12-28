@@ -18,8 +18,9 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT.parent / 'swift-tailscale'
 
-REVISION = 'e5c5ca7f3a57d8a5361e8c773c9ef98d8db3ca7e'
-FORK = 'ab8ee3544426f1b741a7b7026f165028a62112b4'
+# Apple main after 0.15.5; the fork adds two commits.
+REVISION = '562fcd454e9750654d7313fac7a5bbb918e011a1'
+FORK = 'b5ec5b2a4de9293e4076c0df8c6d026d15508ed3'
 
 
 def main():
@@ -53,12 +54,12 @@ def main():
     assert actual == revision
     patch = Path(__file__).resolve().parent / 'nio-ssh-half-close.patch'
     if args.fork:
-        parent = subprocess.check_output(['git', '-C', str(checkout), 'rev-parse', 'HEAD^'], text=True).strip()
-        assert parent == REVISION
+        base = subprocess.check_output(['git', '-C', str(checkout), 'rev-parse', 'HEAD~2'], text=True).strip()
+        assert base == REVISION
         changes = subprocess.check_output(['git', '-C', str(checkout), 'diff', '--numstat', REVISION, FORK], text=True).strip()
         # The source correction plus the upstream EOF regression tests added with it.
         assert changes == ('2\t2\tSources/NIOSSH/Child Channels/ChildChannelStateMachine.swift\n'
-                           '51\t0\tTests/NIOSSHTests/ChildChannelStateMachineTests.swift')
+                           '139\t0\tTests/NIOSSHTests/ChildChannelMultiplexerTests.swift')
         subprocess.run(['git', '-C', str(checkout), 'apply', '--reverse', '--check', str(patch)], check=True)
     diff = subprocess.check_output(['git', '-C', str(checkout), 'diff'], text=True)
     if args.patched and not diff:
